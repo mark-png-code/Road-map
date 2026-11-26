@@ -2,15 +2,29 @@ console.log("Connected");
 
 const windText = document.getElementById("wind");
 const temperatureText = document.getElementById("temperature");
+const cityTitle = document.getElementById("city-name");
+const cityInput = document.getElementById("city-input");
+const cityForm = document.getElementById("city-form");
+    
 
-const url = "https://api.open-meteo.com/v1/forecast?latitude=51.44&longitude=5.47&current=temperature_2m,wind_speed_10m";
-
-async function loadWeather() {
-    const response = await fetch(url);
-    const data = await response.json();
-    temperatureText.textContent = `${data.current.temperature_2m} °C`;
-    windText.textContent = `${data.current.wind_speed_10m} km/h`;
+async function loadWeather(cityName) {
+    const url_geocode = `https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=1`;
+    const geocodeResponse = await fetch(url_geocode);
+    const geocodeData = await geocodeResponse.json();
+    const city = geocodeData.results[0];
+    const url_open_meteo = `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m,wind_speed_10m`;
+    const weatherResponse = await fetch(url_open_meteo);
+    const weatherData = await weatherResponse.json();
+    windText.textContent = `Wind: ${weatherData.current.wind_speed_10m} km/h`;
+    temperatureText.textContent = `Temperature: ${weatherData.current.temperature_2m} °C`;
+    cityTitle.textContent = `Weather in ${city.name}`;
 }
 
-loadWeather();
 
+cityForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const cityName = cityInput.value.trim();
+    loadWeather(cityName);
+});
+
+loadWeather("Eindhoven");

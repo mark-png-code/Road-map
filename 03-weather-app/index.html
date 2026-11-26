@@ -8,7 +8,7 @@
 </head>
 <body>
     <main class="card">
-        <h1>Weather in Eindhoven</h1>
+        <h1 id="city-name">Weather in Eindhoven</h1>
         <div class="weather-stats">
             <section class="weather-info">
                 <h2>Current Temperature</h2>
@@ -19,6 +19,10 @@
                 <p class="wind" id="wind">Loading...</p>
             </section>
         </div>
+        <form id="city-form">
+            <input type="text" id="city-input" placeholder="Enter city name" required autofocus autocomplete="off">
+            <button type="submit">Get Weather</button>
+        </form>
     </main>
     <script src="script.js"></script>
 </body>
