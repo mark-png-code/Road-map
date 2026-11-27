@@ -23,7 +23,7 @@ Each project gets its own numbered folder at the root, numbered in the order it 
 
 - The repo lives at `C:\dev\Learning`, outside OneDrive on purpose, so `node_modules/` folders never get synced (there's a shortcut to it on the Desktop). Don't move projects back into OneDrive.
 - Git is installed. The folder is a git repository pushed to GitHub (`mark-png-code/Road-map`, branch `main`). The root `.gitignore` already ignores `node_modules/`.
-- **Node.js is not installed yet**; it is needed from roadmap stage 4 (React) onward. Install the LTS version from nodejs.org, then verify with `node -v` and `npm -v`. `python` resolves to the Microsoft Store stub, not a real install.
+- **Node.js is installed with fnm** (Fast Node Manager, installed via `winget`): Node v26 LTS is the default, with npm 11. fnm is loaded by a line in the PowerShell profile (`$PROFILE`, which lives in OneDrive Documents): `fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression`. If `node` is "not recognized", open a new terminal (an old one has a stale PATH) and check that line is still in the profile. Change versions with `fnm install <version>` and `fnm default <version>`. `python` resolves to the Microsoft Store stub, not a real install.
 
 ## Deployment
 
