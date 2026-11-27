@@ -26,6 +26,10 @@ function App() {
     setTodos(todos.map((todo) => todo.id === id ? { ...todo, completed: !todo.completed } : todo));
   }
 
+  function handleDelete(id) {
+    setTodos(todos.filter((todo) => todo.id !== id));
+  }
+
   return (
     <main>
       <div className="card">
@@ -38,6 +42,7 @@ function App() {
           {todos.map((todo) => (
             <li key={todo.id}>{todo.text} - {todo.completed ? 'Completed' : 'Pending'}
               <input type="checkbox" checked={todo.completed} onChange={() => handleToggle(todo.id)} />
+              <button onClick={() => handleDelete(todo.id)}>Delete</button>
             </li>
           ))}
         </ul>
