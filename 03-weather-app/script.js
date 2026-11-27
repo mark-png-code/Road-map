@@ -15,8 +15,8 @@ async function loadWeather(cityName) {
     const url_open_meteo = `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m,wind_speed_10m`;
     const weatherResponse = await fetch(url_open_meteo);
     const weatherData = await weatherResponse.json();
-    windText.textContent = `Wind: ${weatherData.current.wind_speed_10m} km/h`;
-    temperatureText.textContent = `Temperature: ${weatherData.current.temperature_2m} °C`;
+    windText.textContent = `${weatherData.current.wind_speed_10m} km/h`;
+    temperatureText.textContent = `${weatherData.current.temperature_2m} °C`;
     cityTitle.textContent = `Weather in ${city.name}`;
 }
 
