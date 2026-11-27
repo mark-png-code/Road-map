@@ -10,23 +10,31 @@ This is a **learning workspace**, not a single product. The owner is a beginner 
 
 - **Teach, don't just ship.** Explain *why* a piece of code or a command exists, in plain language, before or after writing it. Introduce one new concept at a time and tie it to the current roadmap stage.
 - When the user is doing an exercise, give hints or a partial solution first; only write the full solution if they ask.
+- **The user writes all project files themselves** (HTML, CSS, JS). Don't create or scaffold project files; explain, give small examples in chat, and review what they wrote.
+- **The user runs git, install, and deploy commands themselves.** Give the exact commands with an explanation of each. Read-only checks (e.g. `git status`, reading files) to diagnose problems are fine.
 - Prefer the simplest tool that works for the current stage (plain HTML/CSS/JS before frameworks, a hosted backend before writing a server). Don't introduce TypeScript, build tools, or extra libraries ahead of the roadmap unless the user asks.
 - When something is deployed, say exactly where it is live (URL) and how to redeploy.
 
 ## Repository layout (convention)
 
-Each project gets its own numbered folder at the root, matching the roadmap stage, e.g. `01-hello-web/`, `02-todo-js/`, `03-react-todo/`. Each project is self-contained (its own `package.json` if it needs one) so projects never break each other. Put a short `README.md` in each project describing what was learned and how to run it.
+Each project gets its own numbered folder at the root, numbered in the order it was built: `01-hello-web/`, `02-to-do/`, `03-weather-app/` so far. The numbers don't match the roadmap's stage numbers exactly. Each project is self-contained (its own `package.json` if it needs one) so projects never break each other. Put a short `README.md` in each project describing what was learned and how to run it.
 
 ## Environment notes (Windows)
 
-- Git is installed. **Node.js is not installed yet**; it is needed from roadmap stage 3 onward (install the LTS version from nodejs.org, then verify with `node -v` and `npm -v`). `python` currently resolves to the Microsoft Store stub, not a real install.
-- This folder lives inside **OneDrive**. `node_modules/` folders contain tens of thousands of files and will choke OneDrive sync: every Node project must have a `.gitignore` with `node_modules/`, and consider moving active Node projects to a non-synced folder (e.g. `C:\dev\`) or excluding them from sync.
-- The folder is not a git repository yet. Initialize git and push to GitHub at roadmap stage 2; GitHub Pages / Netlify / Vercel deploys depend on it.
+- The repo lives at `C:\dev\Learning`, outside OneDrive on purpose, so `node_modules/` folders never get synced (there's a shortcut to it on the Desktop). Don't move projects back into OneDrive.
+- Git is installed. The folder is a git repository pushed to GitHub (`mark-png-code/Road-map`, branch `main`). The root `.gitignore` already ignores `node_modules/`.
+- **Node.js is not installed yet**; it is needed from roadmap stage 4 (React) onward. Install the LTS version from nodejs.org, then verify with `node -v` and `npm -v`. `python` resolves to the Microsoft Store stub, not a real install.
+
+## Deployment
+
+- The repo is published with **GitHub Pages** from `main`. Each project folder is live at `https://mark-png-code.github.io/Road-map/<folder>/` (e.g. `/03-weather-app/`). There's no page at the repo root.
+- To redeploy: `git push`. GitHub rebuilds in 1–2 minutes.
+- Plain HTML/CSS/JS projects deploy as they are. React (Vite) projects need a build step, so they won't work on Pages without extra setup; the roadmap plans Vercel or Netlify for those.
 
 ## Commands
 
-No projects exist yet, so there are no build/test commands. Once a project is created, record its commands in that project's `README.md`. Typical commands by stage:
+Record each project's commands in its own `README.md`. Typical commands by type:
 
-- Plain HTML/CSS/JS: no build; open `index.html` in a browser or use the VS Code "Live Server" extension.
+- Plain HTML/CSS/JS (projects 01–03): no build; open `index.html` with the VS Code "Live Server" extension.
 - Vite + React web apps: `npm install`, `npm run dev` (local dev server), `npm run build` (production files in `dist/`), `npm test` if Vitest is added (`npx vitest run path/to/file.test.js` for a single test file).
 - Expo (React Native) mobile apps: `npx expo start` (scan the QR code with the Expo Go app), `eas build` and `eas submit` for app-store builds.
