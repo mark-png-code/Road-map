@@ -8,10 +8,29 @@ function App() {
     { id: 3, text: 'Master React', completed: false},
   ])
 
+  const [newText, setNewText] = useState('')
+
+  const newTodo = {
+    id: Date.now(),
+    text: newText ,
+    completed: false,
+  }
+
+  function holdSubmit(e) {
+    e.preventDefault();
+    if (newText.trim() === '') return;
+    setTodos([...todos, newTodo]);
+    setNewText('');
+  }
+
   return (
     <main>
       <div className="card">
         <h1>My React To-do</h1>
+        <form onSubmit={holdSubmit} >
+          <input value={newText} onChange={(e) => setNewText(e.target.value)} placeholder="Enter a new to-do" />
+          <button type="submit">Add a To-do</button>
+        </form>
         <ul>
           {todos.map((todo) => (
             <li key={todo.id}>{todo.text} - {todo.completed ? 'Completed' : 'Pending'}</li>
