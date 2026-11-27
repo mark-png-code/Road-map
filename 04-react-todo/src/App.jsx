@@ -10,17 +10,20 @@ function App() {
 
   const [newText, setNewText] = useState('')
 
-  const newTodo = {
-    id: Date.now(),
-    text: newText ,
-    completed: false,
-  }
-
   function holdSubmit(e) {
     e.preventDefault();
+    const newTodo = {
+      id: Date.now(),
+      text: newText ,
+      completed: false,
+    }
     if (newText.trim() === '') return;
     setTodos([...todos, newTodo]);
     setNewText('');
+  }
+
+  function handleToggle(id) {
+    setTodos(todos.map((todo) => todo.id === id ? { ...todo, completed: !todo.completed } : todo));
   }
 
   return (
@@ -33,7 +36,9 @@ function App() {
         </form>
         <ul>
           {todos.map((todo) => (
-            <li key={todo.id}>{todo.text} - {todo.completed ? 'Completed' : 'Pending'}</li>
+            <li key={todo.id}>{todo.text} - {todo.completed ? 'Completed' : 'Pending'}
+              <input type="checkbox" checked={todo.completed} onChange={() => handleToggle(todo.id)} />
+            </li>
           ))}
         </ul>
       </div>
