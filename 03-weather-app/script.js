@@ -11,6 +11,12 @@ async function loadWeather(cityName) {
     const url_geocode = `https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=1`;
     const geocodeResponse = await fetch(url_geocode);
     const geocodeData = await geocodeResponse.json();
+    if (!geocodeData.results) {
+        cityTitle.textContent = `City "${cityName}" not found`;
+        windText.textContent = "--";
+        temperatureText.textContent = "--";
+        return;
+    }
     const city = geocodeData.results[0];
     const url_open_meteo = `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m,wind_speed_10m`;
     const weatherResponse = await fetch(url_open_meteo);
